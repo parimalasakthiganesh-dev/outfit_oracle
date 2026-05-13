@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Orders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --accent: #ffb100; /* Matching the golden-yellow 'Get Advice' button */
+        --success: #00e676;
+        --glass-bg: rgba(255, 255, 255, 0.2);
+        --glass-border: rgba(255, 255, 255, 0.3);
+    }
+
+    body { 
+        font-family: 'Poppins', sans-serif; 
+        /* Matching the teal-blue gradient from your pattern image */
+        background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%); 
+        margin: 0; 
+        padding: 40px 20px; 
+        min-height: 100vh;
+        color: white;
+    }
+
+    .admin-container { 
+        background: var(--glass-bg); 
+        backdrop-filter: blur(15px); 
+        -webkit-backdrop-filter: blur(15px);
+        padding: 30px; 
+        border-radius: 30px; 
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        max-width: 1150px; 
+        margin: 0 auto;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--glass-border);
+        padding-bottom: 20px;
+        margin-bottom: 25px;
+    }
+
+    h1 { color: white; margin: 0; font-size: 26px; font-weight: 600; }
+    
+    .nav-links a { 
+        margin-left: 20px; 
+        text-decoration: none; 
+        color: white; 
+        font-weight: 600; 
+        font-size: 14px;
+        opacity: 0.8;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover { opacity: 1; text-decoration: underline; }
+
+    .table-wrapper { overflow-x: auto; }
+
+    /* Floating row style table */
+    table { width: 100%; border-collapse: separate; border-spacing: 0 10px; min-width: 900px; }
+    
+    th { 
+        text-align: left; 
+        padding: 15px; 
+        color: rgba(255, 255, 255, 0.8); 
+        font-size: 11px; 
+        text-transform: uppercase; 
+        letter-spacing: 1.5px;
+        font-weight: 600;
+    }
+
+    /* Rows as glass panels */
+    tr { background: rgba(255, 255, 255, 0.1); transition: 0.3s; }
+    tr:hover { background: rgba(255, 255, 255, 0.2); }
+
+    td { 
+        padding: 15px; 
+        vertical-align: middle; 
+        font-size: 14px; 
+        color: white;
+        border: none;
+    }
+
+    /* Rounding the capsule-style rows */
+    td:first-child { border-radius: 20px 0 0 20px; }
+    td:last-child { border-radius: 0 20px 20px 0; }
+    
+    .order-img { 
+        width: 60px; 
+        height: 60px; 
+        object-fit: cover; 
+        border-radius: 12px; 
+        border: 2px solid white; 
+    }
+
+    .badge { 
+        background: rgba(0, 230, 118, 0.2); 
+        color: var(--success); 
+        padding: 6px 14px; 
+        border-radius: 20px; 
+        font-weight: 600; 
+        font-size: 11px;
+        border: 1px solid var(--success);
+    }
+
+    .price-tag {
+        color: var(--accent); /* Using your accent color for prices */
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    .user-name { font-weight: 600; color: white; font-size: 15px; }
+    .contact-info { font-size: 12px; color: rgba(255, 255, 255, 0.8); line-height: 1.6; }
+    .address-cell { max-width: 200px; line-height: 1.4; font-size: 13px; color: rgba(255, 255, 255, 0.9); }
+    
+    strong { color: white; }
+    small { color: #6dd5ed !important; font-weight: 500; }
+</style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <header>
+            <h1>📦 Customer Orders</h1>
+            <nav class="nav-links">
+                <a href="/admin-upload">📤 Upload</a>
+                <a href="/admin-orders" style="color: var(--dark);">📋 Orders</a>
+                <a href="/weather-home">🏠 User Side</a>
+                <a href="/logout" style="color: #e74c3c;">Logout</a>
+            </nav>
+        </header>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Outfit</th>
+                        <th>Customer</th>
+                        <th>Product Details</th>
+                        <th>Price Paid</th> 
+                        <th>Shipping Address</th>
+                        <th>Contact info</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (typeof orders !== 'undefined' && orders.length > 0) { %>
+                        <% orders.forEach(function(order) { %>
+                            <tr>
+                                <td>
+                                    <img src="<%= order.image_url %>" class="order-img" alt="Product">
+                                </td>
+                                <td>
+                                    <div class="user-name"><%= order.username %></div>
+                                </td>
+                                <td>
+                                    <strong>Size: <%= order.size %></strong><br>
+                                    <small style="color:var(--secondary);"><%= order.occasion %> Collection</small>
+                                </td>
+                                <td>
+                                    <span class="price-tag">₹<%= order.price || '0' %></span> 
+                                </td>
+                                <td class="address-cell">
+                                    <%= order.address %>
+                                </td>
+                                <td class="contact-info">
+                                    📞 <%= order.phone %><br>
+                                    📧 <%= order.email %>
+                                </td>
+                                <td><span class="badge">PAID</span></td>
+                            </tr>
+                        <% }); %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="7" style="text-align:center; padding: 60px; color:#bdc3c7;">
+                                <div style="font-size: 40px;">🛒</div>
+                                No orders have been placed yet.
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

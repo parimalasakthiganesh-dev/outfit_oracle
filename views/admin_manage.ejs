@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Inventory - Outfit Oracle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+   <style>
+    :root {
+        --accent: #ffb100; /* Matching your 'Get Advice' button */
+        --glass-bg: rgba(255, 255, 255, 0.2);
+        --glass-border: rgba(255, 255, 255, 0.3);
+    }
+
+    body { 
+        font-family: 'Poppins', sans-serif; 
+        /* Matching the teal gradient from your pattern image */
+        background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%); 
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 20px;
+        color: white;
+    }
+
+    .manage-container { 
+        background: var(--glass-bg); 
+        backdrop-filter: blur(15px); 
+        -webkit-backdrop-filter: blur(15px);
+        padding: 30px; 
+        border-radius: 30px; 
+        max-width: 1150px; 
+        margin: 0 auto; 
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    header { 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        margin-bottom: 30px; 
+        border-bottom: 1px solid var(--glass-border); 
+        padding-bottom: 20px; 
+    }
+
+    h1 { color: white; font-size: 26px; margin: 0; font-weight: 600; }
+
+    /* Search Box matching the user-side pattern */
+    .search-box {
+        width: 100%;
+        padding: 15px 25px;
+        margin-bottom: 25px;
+        border: none;
+        border-radius: 30px;
+        background: white;
+        font-family: inherit;
+        outline: none;
+        box-sizing: border-box;
+        font-size: 14px;
+        color: #333;
+    }
+
+    table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+    
+    th { 
+        padding: 15px; 
+        text-transform: uppercase; 
+        font-size: 11px; 
+        letter-spacing: 1.5px; 
+        color: rgba(255, 255, 255, 0.8); 
+        font-weight: 600;
+        text-align: left;
+    }
+
+    /* Table rows as glass panels */
+    tr.outfit-row { 
+        background: rgba(255, 255, 255, 0.1); 
+        transition: 0.3s; 
+    }
+    
+    tr.outfit-row:hover { 
+        background: rgba(255, 255, 255, 0.2); 
+    }
+
+    td { padding: 15px; border: none; color: white; }
+    
+    /* Rounding the edges of the individual rows */
+    td:first-child { border-radius: 20px 0 0 20px; }
+    td:last-child { border-radius: 0 20px 20px 0; }
+
+    .thumb { 
+        width: 65px; height: 65px; object-fit: cover; 
+        border-radius: 12px; border: 2px solid white; 
+        transition: 0.3s;
+    }
+    .thumb:hover { transform: scale(1.1); }
+
+    /* Inputs inside the table */
+    input[type="text"], input[type="number"], select { 
+        padding: 10px; 
+        border: none; 
+        border-radius: 15px; 
+        background: white; 
+        font-family: inherit;
+        text-align: center;
+        font-size: 13px;
+        color: #333;
+    }
+
+    .btn-save { 
+        background: var(--accent); 
+        color: white; 
+        border: none; 
+        padding: 10px 20px; 
+        border-radius: 20px; 
+        font-weight: 600; 
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .btn-save:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+    .btn-delete { 
+        color: #ff6b6b; 
+        font-weight: bold; 
+        cursor: pointer; 
+        border: none; 
+        background: none; 
+        font-size: 13px;
+        transition: 0.3s;
+    }
+    .btn-delete:hover { color: #ff4757; text-decoration: underline; }
+    
+    .nav-links a { 
+        color: white; 
+        text-decoration: none; 
+        margin-left: 20px; 
+        font-weight: 600; 
+        font-size: 14px; 
+        opacity: 0.9; 
+        transition: 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; text-decoration: underline; }
+</style>
+
+    <div class="manage-container">
+        <header>
+            <h1>🛠️ Inventory Management</h1>
+            <nav class="nav-links">
+                <a href="/admin-upload">📤 Upload</a>
+                <a href="/admin-orders">📋 Orders</a>
+                <a href="/logout" style="color: var(--danger);">Logout</a>
+            </nav>
+        </header>
+
+        <input type="text" id="searchInput" class="search-box" placeholder="Search by Mood, Occasion or Weather..." onkeyup="filterTable()">
+
+        <table id="outfitTable">
+            <thead>
+                <tr>
+                    <th>Preview</th>
+                    <th>Mood</th>
+                    <th>Occasion</th>
+                    <th>Gender</th>
+                    <th>Weather</th>
+                    <th>Price (₹)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (outfits && outfits.length > 0) { %>
+                    <% outfits.forEach(function(item) { %>
+                        <tr class="outfit-row">
+                            <form action="/admin/edit-outfit" method="POST">
+                                <input type="hidden" name="id" value="<%= item.id %>">
+                                <td>
+                                    <img src="<%= item.image_url %>" class="thumb" title="Click to view full size" onclick="window.open(this.src)">
+                                </td>
+                                <td><input type="text" name="mood" value="<%= item.mood %>" style="width:100px;"></td>
+                                <td><input type="text" name="occasion" value="<%= item.occasion %>" style="width:100px;"></td>
+                                <td>
+                                    <select name="gender">
+                                        <option value="male" <%= item.gender == 'male' ? 'selected' : '' %>>Male</option>
+                                        <option value="female" <%= item.gender == 'female' ? 'selected' : '' %>>Female</option>
+                                    </select>
+                                </td>
+                                <td><input type="text" name="weather" value="<%= item.weather %>" style="width:100px;"></td>
+                                <td><input type="number" name="price" value="<%= item.price %>" style="width:80px;"></td>
+                                <td>
+                                    <button type="submit" class="btn-save">Update</button>
+                            </form>
+                                    <form action="/admin/delete-outfit" method="POST" style="display:inline;">
+                                        <input type="hidden" name="outfitId" value="<%= item.id %>">
+                                        <button type="submit" class="btn-delete" onclick="return confirm('Permanently delete this outfit?')">Delete</button>
+                                    </form>
+                                </td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="7" style="text-align:center; padding: 40px; color: #999;">No outfits found in inventory.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Simple JavaScript Filter for the Table
+        function filterTable() {
+            const input = document.getElementById("searchInput");
+            const filter = input.value.toLowerCase();
+            const rows = document.querySelectorAll(".outfit-row");
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(filter) ? "" : "none";
+            });
+        }
+    </script>
+</body>
+</html>

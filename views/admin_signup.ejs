@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration - Outfit Oracle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+ <style>
+    * { 
+        margin: 0; 
+        padding: 0; 
+        box-sizing: border-box; 
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #2cb2cc; /* Your cyan background */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    /* CRITICAL FIX: The fixed-width container */
+    .admin-card {
+        background: #ffffff;
+        padding: 50px 40px;
+        border-radius: 30px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 400px; /* This prevents the "too large" stretching */
+        text-align: center;
+    }
+
+    h2 {
+        color: #4b0082; /* Admin Purple */
+        font-weight: 600;
+        margin-bottom: 5px;
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px 20px;
+        margin: 10px 0;
+        border: 1.5px solid #eee;
+        border-radius: 12px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    /* Security field purple border highlight */
+    .security-field {
+        border: 2px solid #4b0082;
+        background: #fbf8ff;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        background: #4b0082;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #3a0066;
+        transform: translateY(-2px);
+    }
+
+    .back-link {
+        display: block;
+        margin-top: 25px;
+        font-size: 13px;
+        color: #888;
+        text-decoration: none;
+    }
+</style>
+
+
+
+</head>
+<body>
+
+    <div class="admin-portal-card">
+        <h2>Admin Portal</h2>
+        <p class="subtitle">Enter the authorized security code to register</p>
+        
+        <form action="/signup" method="POST">
+            <input type="text" name="username" placeholder="Admin Username" required>
+            <input type="email" name="email" placeholder="Official Email" required>
+            <input type="password" name="password" placeholder="Admin Password" required>
+            <input type="password" name="adminCode" class="security-code-input" placeholder="Security Code" required>
+            
+            <button type="submit">Register Admin</button>
+        </form>
+
+        <a href="/signup" class="back-link">← Back to User Signup</a>
+    </div>
+
+</body>
+</html>

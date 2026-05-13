@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outfit Oracle - Weather Search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --accent: #ffb100; /* Golden-yellow for the main action button */
+        --glass-bg: rgba(255, 255, 255, 0.2);
+        --glass-border: rgba(255, 255, 255, 0.3);
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        /* Matching the signature teal-blue gradient */
+        background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding-bottom: 100px; 
+        color: white;
+    }
+
+    .header-section {
+        width: 100%;
+        padding: 50px 20px;
+        text-align: center;
+        background: var(--glass-bg);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--glass-border);
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .header-section h1 { margin: 0; color: white; font-size: 30px; font-weight: 600; }
+    .header-section p { margin: 8px 0 0; color: rgba(255,255,255,0.8); font-size: 14px; letter-spacing: 0.5px; }
+
+    .form-container {
+        width: 90%;
+        max-width: 450px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 40px 30px;
+        border-radius: 35px;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .form-group { text-align: left; margin-bottom: 20px; }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        margin-left: 12px;
+        font-weight: 600;
+        color: rgba(255,255,255,0.9);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+    }
+
+    input[type="text"], select {
+        width: 100%;
+        padding: 14px 20px;
+        border: 1px solid var(--glass-border);
+        border-radius: 25px;
+        outline: none;
+        transition: 0.3s;
+        font-size: 15px;
+        box-sizing: border-box;
+        background: white;
+        color: #333;
+        font-family: inherit;
+    }
+
+    input[type="text"]:focus, select:focus {
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+    }
+
+    .oracle-btn {
+        width: 100%;
+        padding: 16px;
+        background: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .oracle-btn:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.1);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* APP-STYLE FLOATING NAV DOCK */
+    .bottom-nav {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85%;
+        max-width: 400px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        display: flex;
+        justify-content: space-around;
+        padding: 12px 0;
+        border-radius: 35px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        z-index: 1000;
+    }
+
+    .nav-item {
+        text-decoration: none;
+        text-align: center;
+        color: #95a5a6;
+        transition: 0.3s;
+        flex: 1;
+    }
+
+    .nav-item.active { 
+        color: #2193b0; 
+        transform: translateY(-5px);
+    }
+
+    .nav-icon { font-size: 20px; display: block; margin-bottom: 2px; }
+    .nav-label { font-size: 10px; font-weight: 700; text-transform: uppercase; }
+
+</style>
+</head>
+<body>
+
+<div class="header-section">
+    <h1>Outfit Oracle 🔮</h1>
+    <p>Check weather and get curated advice</p>
+</div>
+
+<div class="form-container">
+    <form action="/get-recommendation" method="POST">
+        <div class="form-group">
+            <label>Destination City</label>
+            <input type="text" name="city" placeholder="e.g. Bangalore" required>
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Occasion</label>
+            <select name="occasion" required>
+                <option value="" disabled selected>Where are you going?</option>
+                <option value="college">College / Work</option>
+                <option value="party">Party / Event</option>
+                <option value="casual">Casual Outing</option>
+                <option value="ethnic">Traditional / Ethnic</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Style Mood</label>
+            <select name="mood" required>
+                <option value="" disabled selected>How do you want to feel?</option>
+                <option value="happy">Happy & Bright</option>
+                <option value="bold">Bold & Confident</option>
+                <option value="minimal">Simple & Minimal</option>
+                <option value="cozy">Cozy & Relaxed</option>
+            </select>
+        </div>
+
+        <button type="submit" class="oracle-btn">Find Best Outfits</button>
+    </form>
+</div>
+
+<nav class="bottom-nav">
+    <a href="/weather-home" class="nav-item active">
+        <span class="nav-icon">☁️</span>
+        <span class="nav-label">Weather</span>
+    </a>
+    <a href="/wardrobe" class="nav-item">
+        <span class="nav-icon">✨</span>
+        <span class="nav-label">Wardrobe</span>
+    </a>
+    <a href="/profile" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Profile</span>
+    </a>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Outfit Oracle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --accent: #ffb100;
+        --glass-bg: rgba(255, 255, 255, 0.2);
+        --glass-border: rgba(255, 255, 255, 0.3);
+    }
+
+    body { 
+        font-family: 'Poppins', sans-serif; 
+        background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%); 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        min-height: 100vh; 
+        margin: 0; 
+        padding: 40px 20px;
+        color: white;
+    }
+
+    .checkout-container { 
+        background: var(--glass-bg); 
+        backdrop-filter: blur(15px); 
+        -webkit-backdrop-filter: blur(15px);
+        padding: 40px; 
+        border-radius: 30px; 
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); 
+        width: 100%; 
+        max-width: 450px; 
+    }
+
+    h2 { 
+        margin-top: 0; 
+        color: white; 
+        font-size: 24px; 
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .product-preview { 
+        display: flex; 
+        align-items: center; 
+        gap: 20px; 
+        background: rgba(255, 255, 255, 0.15); 
+        padding: 15px; 
+        border-radius: 20px; 
+        margin-bottom: 25px; 
+        border: 1px solid var(--glass-border);
+    }
+
+    .product-preview img { 
+        width: 80px; 
+        height: 80px; 
+        object-fit: cover; 
+        border-radius: 15px; 
+        border: 2px solid white;
+    }
+
+    .product-preview strong {
+        color: white;
+        font-size: 16px;
+    }
+
+    /* Added this for hidden data storage */
+    #outfit-url-hidden { display: none; }
+
+    .form-group { margin-bottom: 18px; }
+
+    label { 
+        display: block; 
+        margin-bottom: 8px; 
+        margin-left: 12px;
+        font-weight: 600; 
+        font-size: 11px; 
+        color: rgba(255, 255, 255, 0.9); 
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    input, select, textarea { 
+        width: 100%; 
+        padding: 12px 20px; 
+        border: none; 
+        border-radius: 25px; 
+        font-family: inherit; 
+        box-sizing: border-box; 
+        background: white;
+        color: #333;
+        font-size: 14px;
+        outline: none;
+    }
+
+    textarea { 
+        border-radius: 20px; 
+        height: 80px; 
+        resize: none; 
+        padding-top: 15px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+    }
+
+    .pay-btn { 
+        width: 100%; 
+        padding: 15px; 
+        background: var(--accent); 
+        color: white; 
+        border: none; 
+        border-radius: 25px; 
+        font-weight: 700; 
+        font-size: 16px; 
+        cursor: pointer; 
+        transition: 0.3s; 
+        margin-top: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .pay-btn:hover { 
+        transform: translateY(-2px); 
+        filter: brightness(1.1);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .back-btn {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        color: white;
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+    <div class="checkout-container">
+        <h2>Checkout Details</h2>
+        
+        <div class="product-preview">
+            <img src="<%= outfit.image_url %>" alt="Selected Outfit">
+            <div>
+                <strong style="text-transform: capitalize;"><%= outfit.occasion %> Outfit</strong>
+                <p style="margin: 5px 0 0; color: #fff; font-weight: 600;">₹ <%= outfit.price || '1,499' %></p>
+            </div>
+        </div>
+
+        <form action="/confirm-purchase" method="POST">
+            <input type="hidden" name="outfitId" value="<%= outfit.id %>">
+            <input type="hidden" name="image_url" value="<%= outfit.image_url %>">
+            <input type="hidden" name="occasion" value="<%= outfit.occasion %>">
+            
+            <div class="form-group">
+                <label>Select Your Size</label>
+                <select name="size" required>
+                    <option value="" disabled selected>Choose a size</option>
+                    <option value="S">Small (S)</option>
+                    <option value="M">Medium (M)</option>
+                    <option value="L">Large (L)</option>
+                    <option value="XL">Extra Large (XL)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Shipping Address</label>
+                <textarea name="address" placeholder="Enter your full address in Bangalore" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="98XXXXXXXX" pattern="[0-9]{10}" required title="Please enter a 10-digit phone number">
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" value="<%= locals.userEmail || '' %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Card Number (Demo)</label>
+                <input type="text" name="card_number" placeholder="4111 2222 3333 4444" maxlength="16" required>
+            </div>
+
+            <button type="submit" class="pay-btn">Confirm Purchase</button>
+            <a href="/weather-home" class="back-btn">Cancel and Go Back</a>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Upload Outfit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --accent: #ffb100; /* Matching your 'Get Advice' button */
+        --glass-bg: rgba(255, 255, 255, 0.2);
+        --glass-border: rgba(255, 255, 255, 0.3);
+    }
+
+    body { 
+        font-family: 'Poppins', sans-serif; 
+        /* Signature teal-blue gradient */
+        background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%); 
+        display: flex; 
+        justify-content: center; 
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 20px;
+        color: white;
+    }
+
+    .card { 
+        background: var(--glass-bg); 
+        backdrop-filter: blur(15px); 
+        -webkit-backdrop-filter: blur(15px);
+        padding: 40px; 
+        border-radius: 30px; 
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 450px; 
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    h2 { 
+        color: white; 
+        margin: 0;
+        font-weight: 600;
+        font-size: 26px;
+    }
+
+    header p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 8px;
+        margin-left: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    select, input[type="file"], input[type="number"] { 
+        width: 100%; 
+        padding: 14px 20px; 
+        border: none; 
+        border-radius: 25px; 
+        box-sizing: border-box; 
+        outline: none;
+        transition: 0.3s;
+        background: white;
+        font-family: inherit;
+        font-size: 14px;
+        color: #333;
+    }
+
+    select:focus, input[type="number"]:focus {
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+    }
+
+    .price-input-container {
+        position: relative;
+    }
+
+    .price-input-container span {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #555;
+        font-weight: bold;
+    }
+
+    .price-input-container input {
+        padding-left: 40px;
+        font-weight: 600;
+    }
+
+    #preview-container {
+        text-align: center;
+        margin: 20px 0;
+        display: none; 
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px dashed var(--glass-border);
+        border-radius: 20px;
+    }
+
+    #image-preview {
+        max-width: 100%;
+        height: 180px;
+        border-radius: 15px;
+        object-fit: cover;
+        border: 2px solid white;
+    }
+
+    .submit-btn { 
+        width: 100%; 
+        background: var(--accent); 
+        color: white; 
+        padding: 15px; 
+        border: none; 
+        border-radius: 25px; 
+        font-weight: bold; 
+        cursor: pointer; 
+        margin-top: 15px; 
+        font-size: 16px;
+        transition: 0.3s;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-links {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid var(--glass-border);
+    }
+
+    .nav-links a { 
+        display: inline-block;
+        margin: 5px 10px;
+        color: white; 
+        text-decoration: none; 
+        font-size: 13px;
+        font-weight: 600;
+        opacity: 0.8;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+        opacity: 1;
+        text-decoration: underline;
+    }
+
+    .manage-link {
+        color: #ffeb3b !important; /* Slight yellow highlight for the primary admin link */
+    }
+</style>
+</head>
+<body>
+    <div class="card">
+        <header>
+            <h2>Add to Collection 👗</h2>
+            <p>Upload new outfits for the Oracle</p>
+        </header>
+
+        <form action="/admin/upload" method="POST" enctype="multipart/form-data">
+            
+            <div class="form-group">
+                <label>Target Gender</label>
+                <select name="gender" required>
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Ideal Weather</label>
+                    <select name="weather" required>
+                        <option value="" disabled selected>Select</option>
+                        <option value="hot">Hot</option>
+                        <option value="pleasant">Pleasant</option>
+                        <option value="cold">Cold</option>
+                        <option value="rainy">Rainy</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Occasion</label>
+                    <select name="occasion" required>
+                        <option value="" disabled selected>Select</option>
+                        <option value="college">College</option>
+                        <option value="party">Party</option>
+                        <option value="casual">Casual</option>
+                        <option value="ethnic">Traditional</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Style Mood</label>
+                <select name="mood" required>
+                    <option value="" disabled selected>Select Mood</option>
+                    <option value="happy">Happy & Bright</option>
+                    <option value="bold">Bold & Confident</option>
+                    <option value="minimal">Simple & Minimal</option>
+                    <option value="cozy">Cozy & Relaxed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Price (INR)</label>
+                <div class="price-input-container">
+                    <span>₹</span>
+                    <input type="number" name="price" placeholder="e.g. 1499" min="0" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Outfit Image</label>
+                <input type="file" name="outfitImage" id="imageInput" accept="image/*" required onchange="previewImage(event)">
+            </div>
+
+            <div id="preview-container">
+                <img id="image-preview" src="#" alt="Selected Outfit">
+            </div>
+
+            <button type="submit" class="submit-btn">Save to Wardrobe</button>
+        </form>
+
+        <div class="nav-links">
+            <a href="/admin-manage" class="manage-link">🛠️ Manage Inventory</a>
+            <a href="/admin-orders">📋 View Orders</a>
+            <a href="/weather-home">🏠 User Side</a>
+            <a href="/logout" style="color: #e74c3c;">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const reader = new FileReader();
+            const preview = document.getElementById('image-preview');
+            const container = document.getElementById('preview-container');
+            
+            reader.onload = function() {
+                preview.src = reader.result;
+                container.style.display = 'block';
+            }
+            
+            if (event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>

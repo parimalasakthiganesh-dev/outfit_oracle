@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Outfit Oracle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --accent: #ffb100;
+        --glass-bg: rgba(255, 255, 255, 0.2);
+        --glass-border: rgba(255, 255, 255, 0.3);
+        --danger: #ff4757;
+    }
+
+    body { 
+        font-family: 'Poppins', sans-serif; 
+        background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%); 
+        margin: 0; 
+        padding: 0 0 120px 0; 
+        color: white; 
+        min-height: 100vh;
+    }
+    
+    .profile-header { 
+        background: var(--glass-bg); 
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        padding: 50px 20px; 
+        text-align: center; 
+        border-bottom: 1px solid var(--glass-border);
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .profile-header h1 { margin: 0; font-size: 28px; font-weight: 600; }
+    .profile-header p { opacity: 0.9; font-size: 14px; margin-top: 5px; }
+
+    .section-title {
+        margin: 40px 0 25px;
+        font-size: 18px;
+        font-weight: 700;
+        color: white;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+    }
+    
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 25px;
+    }
+
+    .card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 30px;
+        overflow: hidden; 
+        border: 1px solid var(--glass-border);
+        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        text-align: center;
+        padding-bottom: 25px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.25); }
+
+    /* --- IMAGE ENHANCEMENTS --- */
+    .image-container {
+        width: 100%;
+        height: 380px;
+        overflow: hidden; /* Clips the zoom effect to the card boundaries */
+        background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--glass-border);
+    }
+
+    .card img {
+        width: 90%;
+        height: 90%;
+        object-fit: contain; 
+        /* Makes the actual outfit "pop" out of the image box */
+        filter: drop-shadow(0 15px 15px rgba(0,0,0,0.2)) contrast(1.05);
+        transition: all 0.5s ease;
+    }
+
+    .card:hover img {
+        transform: scale(1.1); /* Smooth zoom on the clothing itself */
+        filter: drop-shadow(0 20px 25px rgba(0,0,0,0.3)) contrast(1.1);
+    }
+
+    .card p { 
+        margin: 20px 0 5px; 
+        text-transform: capitalize; 
+        font-weight: 600; 
+        font-size: 18px;
+        letter-spacing: 0.5px;
+    }
+
+    .card-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: auto; 
+        padding-top: 15px;
+    }
+
+    .action-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid var(--glass-border);
+        width: 45px;
+        height: 45px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 18px;
+        transition: 0.3s;
+        color: white;
+    }
+
+    .action-btn:hover { background: white; color: #2193b0; transform: scale(1.1); }
+    .btn-delete:hover { color: var(--danger) !important; background: rgba(255, 255, 255, 0.9); }
+
+    .status-label { 
+        font-size: 9px; 
+        font-weight: 800; 
+        letter-spacing: 2px; 
+        padding: 5px 15px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-top: 5px;
+    }
+    .status-saved { color: #fff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); }
+    .status-bought { color: var(--accent); background: rgba(255, 177, 0, 0.1); border: 1px solid var(--accent); }
+
+    .bottom-nav {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85%;
+        max-width: 400px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        display: flex;
+        justify-content: space-around;
+        padding: 12px 0;
+        border-radius: 35px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        z-index: 1000;
+    }
+
+    .nav-item { text-decoration: none; text-align: center; color: #95a5a6; flex: 1; transition: 0.3s; }
+    .nav-item.active { color: #2193b0; transform: translateY(-5px); }
+    .nav-icon { font-size: 20px; display: block; margin-bottom: 2px; }
+    .nav-label { font-size: 10px; font-weight: 700; text-transform: uppercase; }
+
+    .logout-btn {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--glass-border);
+        padding: 6px 20px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 15px;
+        display: inline-block;
+        transition: 0.3s;
+    }
+
+    .logout-btn:hover { background: var(--danger); border-color: var(--danger); box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3); }
+</style>
+</head>
+<body>
+
+    <div class="profile-header">
+        <h1>Welcome, <%= username %>!</h1>
+        <p>Your Personal Style Dashboard</p>
+        <a href="/logout" class="logout-btn">LOGOUT</a>
+    </div>
+
+    <h2 class="section-title">✨ My Purchased Wardrobe</h2>
+    <div class="grid">
+        <% if (bought && bought.length > 0) { %>
+            <% bought.forEach(function(item) { %>
+                <div class="card">
+                    <div class="image-container">
+                        <img src="<%= item.image_url %>" alt="Bought Outfit">
+                    </div>
+                    <p><%= item.occasion %></p>
+                    <span class="status-label status-bought">OWNED (Size: <%= item.size %>)</span>
+                    
+                    <div class="card-actions">
+                        <a href="<%= item.image_url %>" download="Outfit_Oracle_Look.jpg" class="action-btn" title="Download Image">💾</a>
+                        <button onclick="shareOutfit('<%= item.image_url %>', '<%= item.occasion %>')" class="action-btn" title="Share Look">🔗</button>
+                        <form action="/delete-bought" method="POST" style="display:inline;">
+                            <input type="hidden" name="outfitId" value="<%= item.id %>">
+                            <button type="submit" class="action-btn btn-delete" title="Remove">🗑️</button>
+                        </form>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <p style="grid-column: 1/-1; color: #fff; opacity: 0.6; text-align: center;">You haven't bought any outfits yet.</p>
+        <% } %>
+    </div>
+
+    <h2 class="section-title">❤️ Saved Inspirations</h2>
+    <div class="grid">
+        <% if (saved && saved.length > 0) { %>
+            <% saved.forEach(function(item) { %>
+                <div class="card">
+                    <div class="image-container">
+                        <img src="<%= item.image_url %>" alt="Saved Outfit">
+                    </div>
+                    <p><%= item.occasion %></p>
+                    <span class="status-label status-saved">SAVED FOR LATER</span>
+                    
+                    <div class="card-actions">
+                        <a href="<%= item.image_url %>" download class="action-btn">💾</a>
+                        <button onclick="shareOutfit('<%= item.image_url %>', '<%= item.occasion %>')" class="action-btn">🔗</button>
+                        <form action="/delete-saved" method="POST" style="display:inline;">
+                            <input type="hidden" name="outfitId" value="<%= item.id %>">
+                            <button type="submit" class="action-btn btn-delete">🗑️</button>
+                        </form>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <p style="grid-column: 1/-1; color: #fff; opacity: 0.6; text-align: center;">No saved outfits yet.</p>
+        <% } %>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="/weather-home" class="nav-item">
+            <span class="nav-icon">☁️</span>
+            <span class="nav-label">Weather</span>
+        </a>
+        <a href="/weather-home" class="nav-item">
+            <span class="nav-icon">✨</span>
+            <span class="nav-label">Wardrobe</span>
+        </a>
+        <a href="#" class="nav-item active">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Profile</span>
+        </a>
+    </nav>
+
+    <script>
+        async function shareOutfit(imgUrl, occasion) {
+            const shareData = {
+                title: 'Outfit Oracle Suggestion',
+                text: `Check out this ${occasion} look I found on Outfit Oracle!`,
+                url: window.location.origin + imgUrl
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    console.log('Error sharing:', err);
+                }
+            } else {
+                navigator.clipboard.writeText(shareData.url);
+                alert('Link copied to clipboard!');
+            }
+        }
+    </script>
+</body>
+</html>

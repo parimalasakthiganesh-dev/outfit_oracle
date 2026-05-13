@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Outfit Oracle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Matches the clean cyan background from your screenshot */
+            background: #2cb2cc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .glass-container {
+            /* Glassmorphism Effect */
+            background: rgba(255, 255, 255, 0.2); /* Semi-transparent white */
+            backdrop-filter: blur(15px); /* This makes the background blur */
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            width: 380px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle light border */
+        }
+
+        h2 {
+            /* Pink title to match the screenshot */
+            color: #f72a73;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: white; /* Light subtitle */
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 20px;
+            margin: 10px 0;
+            /* Glassy input fields */
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            font-size: 14px;
+            color: white;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.7); /* Lighter placeholder */
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            /* Primary orange button from the screenshot */
+            background: #ffae00;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        button:hover {
+            background: #e69c00;
+            transform: translateY(-2px);
+        }
+
+        .footer-links {
+            margin-top: 30px;
+            font-size: 13px;
+            color: white;
+        }
+
+        .footer-links p {
+            margin: 8px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Styling the specific 'Sign Up' link as yellow */
+        .highlight-link {
+            color: #ffae00 !important;
+            font-weight: 600 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-container">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Style is a way to say who you are.</p>
+        
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <div class="options-row">
+                <label class="checkbox-group">
+                    <input type="checkbox" name="remember"> Remember me
+                </label>
+                <a href="#">Forgot Password?</a>
+            </div>
+            
+            <button type="submit">Login</button>
+        </form>
+
+        <a href="/weather-home" class="guest-btn">Continue as Guest</a>
+
+        <div class="footer-links">
+            <p>New here? <a href="/signup">Create Account</a></p>
+            <p style="margin-top: 10px; font-size: 11px;">
+                <a href="/admin-signup" style="color: #888;">Admin Portal Access</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
